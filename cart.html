@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Flow - My Cart</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+         <img src="image/logo.jpg" alt="Food Flow Logo">
+        <div>
+            <h2>Food <span>Flow</span></h2>
+            <p>Fresh Food, Better Mood!</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html" class="active">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart
+        </a>
+        <a href="myorder.html">My Order</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="auth-buttons">
+        <a href="login.html"><i class="fa-solid fa-user"></i> Login</a>
+        <a href="register.html"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+    </div>
+
+</header>
+
+
+<!-- MAIN CART PAGE -->
+<main class="cart-page">
+
+    <!-- TITLE -->
+    <div class="cart-heading">
+        <h1>
+            <i class="fa-solid fa-cart-shopping"></i>
+            My <span>Cart</span>
+        </h1>
+
+        <p><b>your favorite food and continue shopping!</b></p>
+    </div>
+
+
+    <div class="cart-container">
+
+        <!-- LEFT SIDE -->
+        <section class="cart-box">
+
+            <div class="cart-header">
+                <h2>
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Your Cart Items (2)
+                </h2>
+
+                <button class="clear-btn">
+                    <i class="fa-solid fa-trash"></i>
+                    Clear Cart
+                </button>
+            </div>
+
+
+            <!-- FIRST ITEM -->
+            <div class="cart-items">
+
+                <div class="cart-item">
+
+                    <img src="images/burger.png" alt="Cheese Burger">
+
+                    <div class="item-details">
+                        <h3>Cheese Burger</h3>
+
+                        <span class="available">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Available
+                        </span>
+                    </div>
+
+                    <div class="quantity">
+                        <button>−</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+
+                    <h3 class="item-total"></h3>
+
+                    <button class="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- SECOND ITEM -->
+                <div class="cart-item">
+
+                    <img src="images/pizza.png" alt="Veg Pizza">
+
+                    <div class="item-details">
+                        <h3>Veg Pizza</h3>
+
+                        <span class="available">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Available
+                        </span>
+                    </div>
+
+                    <div class="quantity">
+                        <button>−</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+
+                    <h3 class="item-total">₹120</h3>
+
+                    <button class="delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <a href="menu.html" class="continue-btn">
+                <i class="fa-solid fa-chevron-left"></i>
+                Continue Shopping
+            </a>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+        <section class="summary-box">
+
+            <div class="summary-header">
+                <h2>
+                    <i class="fa-solid fa-file-lines"></i>
+                    Order Summary
+                </h2>
+            </div>
+
+
+            <div class="summary-content">
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>₹0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>
+                        <i class="fa-solid fa-truck delivery-icon"></i>
+                        Delivery Charge
+                    </span>
+                    <strong>₹0</strong>
+                </div>
+
+                <hr>
+
+                <div class="total-row">
+                    <h2>Total Amount</h2>
+                    <strong><b>₹0</b></strong>
+                </div>
+
+
+                <div class="offer-box">
+                    <i class="fa-solid fa-tags"></i>
+                    <p>
+                        Fresh food, quick service,
+                        better days. 😊
+                    </p>
+                </div>
+
+
+                <a href="checkout.html" class="checkout-btn">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Proceed to Checkout
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="cart.js"></script>
+
+</body>
+</html>
