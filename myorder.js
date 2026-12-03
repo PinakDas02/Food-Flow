@@ -1,150 +1,36 @@
+document.addEventListener('DOMContentLoaded', loadOrders);
 
-document.addEventListener("DOMContentLoaded", () => {
+async function loadOrders() {
+    const res = await fetch('get_orders.php');
+    const orders = await res.json();
+    const tbody = document.getElementById('orderHistory');
+    
+    if (!orders.length) return tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No orders found.</td></tr>';
 
-    const orderTable = document.querySelector("#orderItems");
-    const totalAmount = document.querySelector("#totalAmount");
-    const clearCartBtn = document.querySelector("#clearCartBtn");
-    const checkoutBtn = document.querySelector("#checkoutBtn");
-    const previousOrders = document.querySelector("#previousOrders");
+    tbody.innerHTML = '';
+    orders.forEach(order => {
+        let btn = order.can_cancel 
+            ? <button onclick="cancelOrder(${order.id})" style="background:red;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;">Cancel (10m)</button> 
+            : <span style="color:gray;">N/A</span>;
 
-    // Get cart data
-    function getCart() {
-        return JSON.parse(localStorage.getItem("cart")) || [];
-    }
-
-    // Save cart data
-    function saveCart(cart) {
-        localStorage.setItem("cart", JSON.stringify(cart));
-    }
-
-    // Display current orders
-    function displayOrders() {
-
-        const cart = getCart();
-
-        orderTable.innerHTML = "";
-
-        let total = 0;
-
-        if (cart.length === 0) {
-            orderTable.innerHTML = `
-                <tr>
-                    <td colspan="5" style="text-align:center;padding:30px;">
-                        Your cart is empty!
-                    </td>
-                </tr>
-            `;
-        }
-
-        cart.forEach((item, index) => {
-
-            const name = item.name || item.title || "Food Item";
-            const price = Number(item.price) || 0;
-            const quantity = Number(item.quantity) || 1;
-            const itemTotal = price * quantity;
-
-            total += itemTotal;
-
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${name}</td>
-                <td>₹${price}</td>
-                <td>${quantity}</td>
-                <td>₹${itemTotal}</td>
-                <td>
-                    <button class="remove-btn" data-index="${index}">
-                        Remove
-                    </button>
-                </td>
-            `;
-
-            orderTable.appendChild(row);
-        });
-
-        totalAmount.textContent = "₹" + total;
-    }
-
-    // Remove individual item
-    orderTable.addEventListener("click", (e) => {
-
-        if (e.target.classList.contains("remove-btn")) {
-
-            const index = Number(e.target.dataset.index);
-
-            const cart = getCart();
-
-            cart.splice(index, 1);
-
-            saveCart(cart);
-
-            displayOrders();
-        }
+        tbody.innerHTML += `
+            <tr>
+                <td>${order.formatted_date}</td>
+                <td>Token: ${order.token_number}</td>
+                <td>₹${order.total_amount}</td>
+                <td><span class="status">${order.status}</span></td>
+                <td>${btn}</td>
+            </tr>`;
     });
+}
 
-    // Clear entire cart
-    clearCartBtn.addEventListener("click", () => {
-
-        if (confirm("Are you sure you want to clear your cart?")) {
-
-            saveCart([]);
-
-            displayOrders();
-        }
+async function cancelOrder(id) {
+    if (!confirm("Cancel this order?")) return;
+    const res = await fetch('cancel_order.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'order_id=' + id
     });
-
-    // Proceed to checkout
-    checkoutBtn.addEventListener("click", () => {
-
-        const cart = getCart();
-
-        if (cart.length === 0) {
-            alert("Your cart is empty!");
-            return;
-        }
-
-        window.location.href = "checkout.html";
-    });
-
-    // Previous Orders
-    function displayPreviousOrders() {
-
-        const orders = JSON.parse(
-            localStorage.getItem("foodFlowOrders")
-        ) || [];
-
-        previousOrders.innerHTML = "";
-
-        if (orders.length === 0) {
-
-            previousOrders.innerHTML = `
-                <tr>
-                    <td colspan="4" style="text-align:center;padding:20px;">
-                        No previous orders found.
-                    </td>
-                </tr>
-            `;
-
-            return;
-        }
-
-        orders.forEach(order => {
-
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${order.date}</td>
-                <td>${order.items}</td>
-                <td>₹${order.total}</td>
-                <td>${order.status}</td>
-            `;
-
-            previousOrders.appendChild(row);
-        });
-    }
-
-    // Initial display
-    displayOrders();
-    displayPreviousOrders();
-
-});
+    const data = await res.json();
+    alert(data.message);
+    if (data.status === 'success') loadOrders();
+}
