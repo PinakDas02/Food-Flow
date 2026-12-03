@@ -1,37 +1,152 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Flow - Our Menu</title>
 
-<html>
-       <body>
+    <link rel="stylesheet" href="menu.css">
 
-    <h1>Our Food Menu</h1>
-    <p>Choose your favourite food!</p>
+    <!--Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https:/fonts.googleapis.com/css2?family=Poopins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <div class="food-card">
-        <h2>Chicken Burger</h2>
-        <p>Price: ₹80</p>
-        <button>Add to Cart</button>
-    </div>
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
-    <div class="food-card">
-        <h2>Pizza</h2>
-        <p>Price: ₹120</p>
-        <button>Add to Cart</button>
-    </div>
+<body>
+      <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="image/logo.jpg" alt="Food Flow Logo">
+            
+            <b>Food <span>Flow</span></b>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="myorder.html">My Orders</a></li>
+                <li><a href="cart.html">My Cart</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
 
-    <div class="food-card">
-        <h2>Veg Chowmein</h2>
-        <p>Price: ₹60</p>
-        <button>Add to Cart</button>
-    </div>
-    <div class="food-card">
-         <img src="image/poori googni.png" alt="poori googni">
-        <h2>poori googni</h2>
-        <p>Price: ₹30</p>
-        <button>Add to cart</button>
-    </div>
+        <div class="nav-buttons">
+            <a href="login.html"class="login-btn">
+                <i class="fa-solid fa-user"></i>
+                 Login</a>
 
-    <a href="index.html">Back to Home</a>
+                 <a href="signup.html" class="signup-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Sign Up</a>
+        </div>
+      </header>
 
-    <script src="script.js"></script>
+      <!-- Menu Section -->
+       <section class="menu-section">
+        <div class="menu-heading">
+            <h1>Our <span>Menu</span></h1>
+
+            <p>
+                <span class="line"></span>
+                Delicious food at<b> your fingertips</b>
+            
+            <span class="line"></span>
+            </p>
+
+            <i class="fa-solid fa-utensils chef-icon"></i>
+
+        </div>
+
+        <!--Categories-->
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="burger">Burgers</button>
+            <button class="category-btn" data-category="thali">Veg Thali</button>
+            <button class="category-btn" data-category="noodels">Noodels</button>
+            <button class="category-btn" data-category="poori googni">Poori Googni</button>
+            <button class="category-btn" data-category="bisleri water">Bisleri Water</button>
+            <button class="category-btn" data-category="cold drinks">Cold Drinks</button>
+        </div>
+
+        <!--Food Cards-->
+        <div class="food-container" id="foodcontainer">
+            <div class="food-card" data-category="burger">
+                <img src="image/Veg-Burger.jpg" alt="Burger">
+                <h3>Cheese Burger</h3>
+                <div class="food-bottom">
+                    <span>$50</span>
+                    <button onclick="addToCart('Cheese Burger',50,'image/veg-burger.jpg')">Add +</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="thali">
+                <img src="image/veg thali.jpg" alt="Veg Thali">
+                <h3>Veg Thali</h3>
+                <div class="food-bottom">
+                    <span>$75</span>
+                    <button onclick="addToCart('Veg Thali',75,'image/veg-thali.jpg')">Add +</button>
+                </div>
+            </div>
+
+             <div class="food-card" data-category="noodels">
+                <img src="image/noodels.png" alt="Noodels">
+                <h3>Noodels</h3>
+                <div class="food-bottom">
+                    <span>$20</span>
+                    <button onclick="addToCart('Noodels',20,'image/noodels.jpg')">Add +</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="poori googni">
+                <img src="image/poori googni.png" alt="Poori Googni">
+                <h3>Poori Googni</h3>
+                <div class="food-bottom">
+                    <span>$30</span>
+                    <button onclick="addToCart('Poori Googni',30,'image/poori-googni.jpg')">Add +</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="bisleri water">
+                <img src="image/bisleri-water-bottle.jpg" alt="Bisleri Water">
+                <h3>Bisleri Water</h3>
+                <div class="food-bottom">
+                    <span>$10</span>
+                    <button onclick="addToCart('Bisleri Water',10,'image/bisleri-water-bottle.jpg')">Add +</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-category="cold drinks">
+                <img src="image/cold drinks.png" alt="Cold Drinks">
+                <h3>Cold Drinks</h3>
+                <div class="food-bottom">
+                    <span>$20</span>
+                    <button onclick="addToCart('Cold Drinks',20,'image/cold-drinks.png')">Add +</button>
+                </div>
+            </div>
+        </div>
+       </section>
+
+       <!--Delivery Banner-->
+
+         <section class="delivery-banner">
+          <div class="delivery-icon">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div class="delivery-text">
+                <h2>Order Now & Get</h2>
+                <h2><span>Fast Delivery</span></h2>
+          </div>
+
+          <a href="cart.html" class="order-now">
+            Order Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          </section>
+
+    
      </body>
 </html>

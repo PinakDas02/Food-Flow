@@ -149,7 +149,8 @@ body {
     align-items: center;
     padding: 35px 7%;
     position: relative;
-}
+    }
+
 .ff-hero-content {
     max-width:540px;
 }
@@ -209,7 +210,7 @@ body {
 .ff-slogan span {
     color: #ffcc00;
 }
-ff-buttons {
+.ff-buttons {
     display :flex;
     gap: 15px;
     margin-top: 20px;
@@ -285,4 +286,285 @@ ff-buttons {
     height: 500px;
     object-fit: cover;
     border-radius: 10px;
+}
+
+
+/* TABLET NAVBAR FIX */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 5px;
+        padding: 12px 15px;
+    }
+
+    .navbar .logo {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        flex-shrink: 0;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .navbar .logo img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+    }
+
+    .navbar .logo h2 {
+        font-size: 20px;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .navbar ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .navbar li {
+        list-style: none;
+        flex-shrink: 0;
+        font-size: 10px;
+        padding: 5px 6px;
+        white-space: nowrap;
+    }
+}
+
+/* ALL MOBILE NAVBAR RESPONSIVE */
+
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 5px;
+        padding: 10px 6px;
+        box-sizing: border-box;
+    }
+
+    /* LOGO */
+    .navbar .logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 3px;
+        white-space: nowrap;
+    }
+
+    .navbar .logo img {
+        width: 27px;
+        height: 27px;
+        object-fit: contain;
+    }
+
+    .navbar .logo h2 {
+        font-size: clamp(13px, 4vw, 17px);
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* NAVIGATION */
+    .navbar ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        padding: 0;
+        margin: 0;
+        min-width: 0;
+    }
+
+    .navbar li {
+        font-size: 9px;
+        padding: 5px 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        background-position: center center;
+    }
+
+    .navbar {
+        width: calc(100% - 24px);
+        min-height: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .navbar .logo {
+        gap: 8px;
+        margin-left: 0;
+        font-size: 26px;
+        letter-spacing: 2px;
+    }
+
+    .navbar .logo img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .navbar ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        width: 100%;
+        flex: 1 0 100%;
+        gap: 2px;
+    }
+
+    .navbar li {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .navbar li a {
+        display: flex;
+        min-height: 52px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        font-size: clamp(8px, 1.5vw, 12px);
+        line-height: 1.1;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .navbar li a i {
+        font-size: 14px;
+    }
+
+    .navbar a[href*="login"],
+    .navbar a[href*="signup"] {
+        margin: 0;
+        padding: 6px 2px;
+    }
+
+    .ff-hero {
+        min-height: 0;
+        padding: 36px 6%;
+    }
+
+    .ff-hero h1 {
+        font-size: clamp(32px, 7vw, 46px);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .feature-box {
+        flex-direction: column;
+        min-width: 0;
+        gap: 5px;
+        padding: 8px 2px;
+        border-right: 0;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar {
+        padding: 8px;
+    }
+
+    .navbar .logo {
+        gap: 6px;
+        font-size: clamp(20px, 6vw, 25px);
+        letter-spacing: 1px;
+    }
+
+    .navbar .logo img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .navbar li a {
+        min-height: 48px;
+        font-size: clamp(7px, 2vw, 9px);
+        padding: 5px 1px;
+    }
+
+    .navbar li a i {
+        font-size: 13px;
+    }
+
+    .navbar a[href*="login"],
+    .navbar a[href*="signup"] {
+        padding: 5px 1px;
+    }
+
+    .ff-hero {
+        padding: 28px 6%;
+    }
+
+    .ff-tag {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+    .ff-hero p {
+        font-size: 14px;
+    }
+
+    .ff-buttons {
+        flex-wrap: wrap;
+    }
+
+    .ff-buttons a {
+        flex: 1 1 145px;
+        padding: 12px 14px;
+        text-align: center;
+    }
+
+    .ff-slogan {
+        font-size: 16px;
+    }
+
+    .feature-box i {
+        font-size: 20px;
+    }
+
+    .feature-box h3 {
+        font-size: 11px;
+    }
+
+    .feature-box p {
+        font-size: 10px;
+    }
 }
